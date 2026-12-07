@@ -23,12 +23,8 @@ public class MainActivity extends AppCompatActivity {
         Button btnCheck = findViewById(R.id.btnCheck);
 
         btnCheck.setOnClickListener(v -> {
-            String text = etMark.getText().toString();
-            if (text.isEmpty()) {
-                etMark.setError("Enter a mark");
-                return;
-            }
-            int mark = Integer.parseInt(text);
+            int mark = Integer.parseInt(
+                    etMark.getText().toString());
 
             Log.d(TAG, "mark = " + mark);
             tvGrade.setText("Grade: " + toGrade(mark));
