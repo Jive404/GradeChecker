@@ -8,6 +8,8 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+
 public class MainActivity extends AppCompatActivity {
     private static final String TAG = "GradeChecker";
     private EditText etMark;
@@ -33,6 +35,19 @@ public class MainActivity extends AppCompatActivity {
             Log.d(TAG, "mark = " + mark);
             tvGrade.setText("Grade: " + toGrade(mark));
         });
+        Button btnClear = findViewById(R.id.btnClear);
+        btnClear.setOnClickListener(v ->
+                new MaterialAlertDialogBuilder(this)
+                        .setTitle("Clear the mark?")
+                        .setMessage("The box will be emptied.")
+                        .setPositiveButton("Clear", (d, w) -> {
+                            etMark.setText("");
+                            tvGrade.setText("");
+                        })
+                        .setNegativeButton("Cancel", null)
+                        .show());
+
+
 
     }
     @Override protected void onStart() {
