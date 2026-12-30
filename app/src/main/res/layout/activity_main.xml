@@ -1,14 +1,21 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="24dp">
+    android:orientation="horizontal">
 
-    <TextView android:layout_width="wrap_content"
+
+<TextView android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Grade Checker By Amin Shakul Hameed"
         android:textSize="24sp" />
+
+    <ImageView android:id="@+id/imgHeader"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:src="@drawable/images"
+        android:scaleType="centerCrop"
+        android:contentDescription="Header picture" />
 
     <EditText android:id="@+id/etMark"
         android:layout_width="match_parent"
@@ -18,15 +25,20 @@
 
     <Button android:id="@+id/btnCheck"
         style="@style/GradeButton"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginEnd="8dp"
         android:text="Check" />
+
 
     <Button android:id="@+id/btnClear"
         style="@style/GradeButton"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_weight="1"
         android:text="Clear" />
+
 
 
 
@@ -34,5 +46,33 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textSize="20sp" />
+    <TextView android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="History"
+        android:textStyle="bold" />
+    <LinearLayout android:id="@+id/historyBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
 
-</LinearLayout>
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="Grade scale"
+        android:textStyle="bold" />
+    <TableLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:stretchColumns="*">
+        <TableRow><TextView android:text="A" />
+            <TextView android:text="80 to 100" /></TableRow>
+        <TableRow><TextView android:text="B" />
+            <TextView android:text="65 to 79" /></TableRow>
+        <!-- add rows for C 50 to 64, D 40 to 49,
+             F 0 to 39 yourself -->
+    </TableLayout>
+
+
+</ScrollView>
